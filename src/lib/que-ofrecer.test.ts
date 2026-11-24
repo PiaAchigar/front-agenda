@@ -83,6 +83,17 @@ describe("gruposDeQue", () => {
     expect(comprado[0]).toMatchObject({ tipo: "comprado", linea: { purchaseServiceId: "l2", texto: "Pack 3 limpiezas · sesión 2 de 3", esDepilacion: false, serviceId: "s-limp" } });
   });
 
+  it("la última sesión de un pack con retoque se llama Retoque, no 'sesión N de N' (#36)", () => {
+    const conRetoque = compra("cp-2", {
+      description: "Botox × 2",
+      sessionsTotal: 2,
+      servicios: [linea("r1", { repeticion: 1, estado: "consumida" }), linea("r2", { repeticion: 2, esRetoque: true })],
+    });
+    const g = gruposDeQue(catalogo, [conRetoque], EST.id, "", AHORA);
+    expect(g[0]!.opciones).toHaveLength(1);
+    expect(g[0]!.opciones[0]).toMatchObject({ tipo: "comprado", linea: { purchaseServiceId: "r2", texto: "Botox × 2 · Retoque" } });
+  });
+
   it("Depilación no tiene Servicios; sus items van en Packs o Combos", () => {
     const g = gruposDeQue(catalogo, null, DEP.id, "", AHORA);
     expect(titulos(g)).toEqual(["Combos", "Packs", "Promos"]);

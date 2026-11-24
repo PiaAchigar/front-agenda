@@ -94,6 +94,8 @@ export type LineaDeCompra = {
   serviceName: string | null;
   /** Número de vuelta (1, 2, 3…); null en compras viejas. */
   repeticion?: number | null;
+  /** #36 — Es el retoque del pack (la última sesión, no se cobró). La API vieja no lo manda. */
+  esRetoque?: boolean;
   estado: EstadoSesion;
 };
 

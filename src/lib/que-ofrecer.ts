@@ -107,8 +107,9 @@ function lineasDisponibles(compras: Compra[], ahora: Date): { linea: LineaDispon
 
 function aLinea(compra: Compra, s: LineaDeCompra): LineaDisponible {
   const base = compra.description ?? s.serviceName ?? "Compra";
-  const sesion =
-    s.repeticion != null
+  const sesion = s.esRetoque
+    ? " · Retoque"
+    : s.repeticion != null
       ? ` · sesión ${s.repeticion}${compra.sessionsTotal != null ? ` de ${compra.sessionsTotal}` : ""}`
       : "";
   return {
