@@ -72,6 +72,8 @@ export type Appointment = {
   customerPurchaseServiceId: string | null;
   /** La compra de la que sale el turno, si salió de una (en el pedido por rango y en el del día). */
   customerPurchaseId?: string | null;
+  /** #36 — Es la última sesión de una compra de un pack con retoque (no se cobró). */
+  esRetoque?: boolean;
   /** Lo que la clienta todavía debe de esa compra (en el pedido por rango y en el del día). */
   deudaDeLaCompra?: number | null;
 };

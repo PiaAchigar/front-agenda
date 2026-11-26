@@ -374,7 +374,10 @@ export function DayViewPage() {
               {" con "}
               {selected.providerName}
             </p>
-            <Badge tone={statusInfo.tone}>{statusInfo.label}</Badge>
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge tone={statusInfo.tone}>{statusInfo.label}</Badge>
+              {selected.esRetoque && <Badge tone="primary">Retoque</Badge>}
+            </div>
 
             {update.error && (
               <ErrorNote message={(update.error as Error).message} />

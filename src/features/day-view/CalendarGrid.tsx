@@ -310,6 +310,11 @@ export function CalendarGrid({
                         <span className={isCancelled ? "line-through" : ""}>
                           {appt.customerName ?? "Cliente"}
                         </span>
+                        {appt.esRetoque && (
+                          <span className="shrink-0 rounded bg-white/60 px-1 text-[10px] font-semibold uppercase tracking-wide">
+                            Retoque
+                          </span>
+                        )}
                       </p>
                       {debe !== null && (
                         <p className="truncate font-semibold text-red-700">Debe {pesos(debe)}</p>
