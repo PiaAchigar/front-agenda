@@ -1,3 +1,4 @@
+import { ReservaDeBella } from "./ReservaDeBella";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useIsFetching } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
@@ -378,6 +379,8 @@ export function DayViewPage() {
               <Badge tone={statusInfo.tone}>{statusInfo.label}</Badge>
               {selected.esRetoque && <Badge tone="primary">Retoque</Badge>}
             </div>
+
+            <ReservaDeBella turno={selected} />
 
             {update.error && (
               <ErrorNote message={(update.error as Error).message} />

@@ -1,3 +1,4 @@
+import { COLOR_BELLA, ETIQUETA_BELLA, esReservaDeBella } from "../../lib/bella";
 import { useMemo } from "react";
 import type { Appointment } from "../../api/types";
 import type { ProviderSchedule } from "../../api/agenda";
@@ -277,6 +278,7 @@ export function CalendarGrid({
                   const debe = debeDelTurno(appt);
 
                   const isReserved = appt.status === "reserved";
+                  const deBella = esReservaDeBella(appt);
                   const minsLeft   = isReserved && appt.reservationExpiresAt
                     ? minutesLeft(appt.reservationExpiresAt)
                     : null;
@@ -290,13 +292,13 @@ export function CalendarGrid({
                         "absolute left-0.5 right-0.5 rounded text-left text-[11px]",
                         "overflow-hidden shadow-sm hover:shadow-md transition-shadow z-10 px-1.5 py-0.5",
                         isCancelled ? "opacity-50" : "",
-                        isReserved ? "border border-dashed border-amber-400" : "",
+                        deBella ? "border border-dashed border-[#a855f7]" : isReserved ? "border border-dashed border-amber-400" : "",
                       ].join(" ")}
                       style={{
                         top,
                         height,
-                        backgroundColor: isReserved ? "#fffbeb" : (color?.bg ?? "#e5e7eb"),
-                        color:           isReserved ? "#92400e"  : (color?.text ?? "#374151"),
+                        backgroundColor: deBella ? COLOR_BELLA.fondo : isReserved ? "#fffbeb" : (color?.bg ?? "#e5e7eb"),
+                        color:           deBella ? COLOR_BELLA.texto : isReserved ? "#92400e"  : (color?.text ?? "#374151"),
                         borderLeft:      `4px solid ${borderColor}`,
                       }}
                     >
@@ -310,6 +312,11 @@ export function CalendarGrid({
                         <span className={isCancelled ? "line-through" : ""}>
                           {appt.customerName ?? "Cliente"}
                         </span>
+                        {appt.createdByBella && (
+                          <span className="shrink-0 rounded bg-white/70 px-1 text-[10px] font-semibold text-[#6b21a8]">
+                            {ETIQUETA_BELLA}
+                          </span>
+                        )}
                         {appt.esRetoque && (
                           <span className="shrink-0 rounded bg-white/60 px-1 text-[10px] font-semibold uppercase tracking-wide">
                             Retoque

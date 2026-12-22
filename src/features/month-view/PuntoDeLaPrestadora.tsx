@@ -1,3 +1,4 @@
+import { ETIQUETA_BELLA } from "../../lib/bella";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Appointment } from "../../api/types";
@@ -106,6 +107,7 @@ export function PuntoDeLaPrestadora({ dia, providerId, providerName, color, turn
           {ordenados.map((t) => (
             <p key={t.id} data-testid="linea-de-turno">
               {formatTime(t.appointmentStart)} · {t.customerName ?? "Cliente"} · {t.serviceName}
+              {t.createdByBella && <span className="text-[#6b21a8]"> · {ETIQUETA_BELLA}</span>}
             </p>
           ))}
         </div>,

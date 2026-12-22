@@ -138,6 +138,18 @@ export function ReferenciasAgenda() {
               }
             />
             <Item
+              nombre="Reserva de Bella IA"
+              texto="La dejó Bella por WhatsApp y vence a las 24 horas. Al confirmarla vuelve al color común, pero conserva la etiqueta 🤖 Bella IA."
+              muestra={
+                <span
+                  className="flex h-6 w-10 items-center justify-center rounded-md border border-dashed border-[#a855f7] text-[11px]"
+                  style={{ background: "#faf5ff", borderLeft: `4px solid ${STATUS_BORDER_COLOR.reserved}` }}
+                >
+                  🤖
+                </span>
+              }
+            />
+            <Item
               nombre="Debe $X"
               texto="Falta cobrar algo de la compra de ese turno (de toda la compra, no sólo de ese turno). Se cobra desde el detalle."
               muestra={<span className="flex h-6 w-10 items-center justify-center rounded-md border border-surface-high bg-white text-[10px] font-semibold text-red-700">Debe</span>}

@@ -47,6 +47,12 @@ export type Appointment = {
   status: string | null;
   reservationExpiresAt: string | null;
   notes: string | null;
+  /** Reservas de Bella IA (1.77.0). */
+  createdByBella?: boolean;
+  /** La conversación de WhatsApp de la que salió la reserva de Bella. */
+  conversationId?: string | null;
+  /** Bella creó la ficha para esta reserva: hay que revisar que no esté repetida. */
+  customerCreatedByBella?: boolean;
   customerId: string | null;
   customerName: string | null;
   customerPhone: string | null;

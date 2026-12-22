@@ -1,3 +1,4 @@
+import { COLOR_BELLA, ETIQUETA_BELLA, esReservaDeBella } from "../../lib/bella";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Appointment } from "../../api/types";
@@ -89,6 +90,7 @@ export function PastillaDeTurno({ turno, color, carril, total, top, alto, onAbri
   }
 
   const reservada = turno.status === "reserved";
+  const deBella = esReservaDeBella(turno);
   const faltan = reservada && turno.reservationExpiresAt ? minutosRestantes(turno.reservationExpiresAt) : null;
   const debe = debeDelTurno(turno);
   const urgente = faltan !== null && faltan <= 10;
@@ -118,16 +120,17 @@ export function PastillaDeTurno({ turno, color, carril, total, top, alto, onAbri
         className={[
           "h-full w-full overflow-hidden rounded px-1 text-left text-[10px] leading-tight shadow-sm",
           "transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-primary",
-          reservada ? "border border-dashed border-amber-400" : "",
+          deBella ? "border border-dashed border-[#a855f7]" : reservada ? "border border-dashed border-amber-400" : "",
         ].join(" ")}
         style={{
-          backgroundColor: reservada ? "#fffbeb" : (color?.bg ?? "#e5e7eb"),
-          color: reservada ? "#92400e" : (color?.text ?? "#374151"),
+          backgroundColor: deBella ? COLOR_BELLA.fondo : reservada ? "#fffbeb" : (color?.bg ?? "#e5e7eb"),
+          color: deBella ? COLOR_BELLA.texto : reservada ? "#92400e" : (color?.text ?? "#374151"),
           borderLeft: `3px solid ${borde}`,
         }}
       >
         <span className="flex items-center gap-0.5 truncate font-semibold">
           {reservada && <span className={urgente ? "text-red-500" : "text-amber-500"}>⏳</span>}
+          {turno.createdByBella && <span aria-label="Bella IA" title={ETIQUETA_BELLA}>🤖</span>}
           <span className="truncate">{turno.customerName ?? "Cliente"}</span>
         </span>
       </button>
@@ -146,6 +149,7 @@ export function PastillaDeTurno({ turno, color, carril, total, top, alto, onAbri
           <p>{turno.providerName}</p>
           <p>{turno.customerName ?? "Cliente"}</p>
           <p className="text-ink-soft">{turno.serviceName}</p>
+          {turno.createdByBella && <p className="text-[#6b21a8]">{ETIQUETA_BELLA}</p>}
           {debe !== null && <p className="font-semibold text-red-600">Debe {pesos(debe)}</p>}
           {reservada && faltan !== null && (
             <p className={urgente ? "text-red-600" : "text-amber-700"}>Reserva: expira en {faltan} min</p>

@@ -18,6 +18,7 @@ export const DASHBOARD_ORIGIN = import.meta.env.VITE_DASHBOARD_ORIGIN as
 const READY_MSG = "piubella:agenda:ready";
 const TOKEN_MSG = "piubella:agenda:token";
 const CHECKOUT_MSG = "piubella:agenda:checkout";
+const CONVERSACION_MSG = "piubella:agenda:conversacion";
 
 /**
  * El prefill de "A agendar" que pide la ficha del CRM (`pedirAgendar`, en su
@@ -63,6 +64,21 @@ export function requestCheckoutHandoff(appointmentId: string, customerId: string
     { type: CHECKOUT_MSG, appointmentId, customerId },
     DASHBOARD_ORIGIN ?? "*",
   );
+}
+
+/**
+ * "Ver conversación" de una reserva de Bella: le pide al dashboard que abra el
+ * Inbox del CRM en esa charla. Fuera del dashboard abre el CRM del dashboard
+ * en otra pestaña.
+ */
+export function pedirVerConversacion(conversationId: string): void {
+  if (isEmbedded) {
+    window.parent.postMessage({ type: CONVERSACION_MSG, conversationId }, DASHBOARD_ORIGIN ?? "*");
+    return;
+  }
+  if (DASHBOARD_ORIGIN) {
+    window.open(`${DASHBOARD_ORIGIN}/crm?conversacion=${encodeURIComponent(conversationId)}`, "_blank", "noopener");
+  }
 }
 
 /**
