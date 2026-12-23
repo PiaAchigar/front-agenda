@@ -5,6 +5,7 @@ import { CalendarGrid } from "./CalendarGrid";
 import { ReservaDeBella } from "./ReservaDeBella";
 import { PastillaDeTurno } from "../week-view/PastillaDeTurno";
 import { ReferenciasAgenda } from "../referencias/ReferenciasAgenda";
+import { PuntoDeLaPrestadora } from "../month-view/PuntoDeLaPrestadora";
 
 const pedirVerConversacion = vi.hoisted(() => vi.fn());
 vi.mock("../../lib/embed", async (orig) => ({ ...(await orig<object>()), pedirVerConversacion }));
@@ -79,6 +80,19 @@ describe("reservas de Bella", () => {
   it("un turno que no es de Bella no muestra nada", () => {
     const { container } = render(<ReservaDeBella turno={turno({ createdByBella: false })} />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it("en el mes: el punto es violeta si todos los turnos del día son reservas de Bella", () => {
+    const color = { bg: "#fde68a", text: "#92400e" } as never;
+    const punto = (turnos: Appointment[]) => {
+      const { unmount } = render(<PuntoDeLaPrestadora dia="2027-01-04" providerId="p1" providerName="Tamara" color={color} turnos={turnos} />);
+      const fondo = screen.getByTestId("punto-2027-01-04-p1").style.backgroundColor;
+      unmount();
+      return fondo;
+    };
+    expect(punto([turno()])).toBe("#a855f7");
+    expect(punto([turno(), turno({ id: "t2", createdByBella: false })])).toBe("#fde68a");
+    expect(punto([turno({ status: "scheduled" })])).toBe("#fde68a");
   });
 
   it("la leyenda tiene la referencia de Bella", () => {

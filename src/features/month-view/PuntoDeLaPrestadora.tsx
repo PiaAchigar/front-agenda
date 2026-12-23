@@ -1,4 +1,4 @@
-import { ETIQUETA_BELLA } from "../../lib/bella";
+import { COLOR_BELLA, ETIQUETA_BELLA, esReservaDeBella } from "../../lib/bella";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Appointment } from "../../api/types";
@@ -81,6 +81,10 @@ export function PuntoDeLaPrestadora({ dia, providerId, providerName, color, turn
   }
 
   const ordenados = [...turnos].sort((a, b) => a.appointmentStart.localeCompare(b.appointmentStart));
+  // Si ese día son todas reservas de Bella, el punto va en su violeta.
+  const deBella = turnos.length > 0 && turnos.every(esReservaDeBella);
+  const fondo = deBella ? COLOR_BELLA.borde : (color?.bg ?? "#cbd5e1");
+  const anillo = deBella ? COLOR_BELLA.texto : (color?.text ?? "#94a3b8");
 
   return (
     <>
@@ -89,7 +93,7 @@ export function PuntoDeLaPrestadora({ dia, providerId, providerName, color, turn
         data-testid={`punto-${dia}-${providerId}`}
         aria-describedby={ficha ? fichaId : undefined}
         className="h-4 w-4 rounded-full"
-        style={{ backgroundColor: color?.bg ?? "#cbd5e1", boxShadow: `inset 0 0 0 1px ${color?.text ?? "#94a3b8"}55` }}
+        style={{ backgroundColor: fondo, boxShadow: `inset 0 0 0 1px ${anillo}55` }}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onPointerDown={(e) => { fueToque.current = e.pointerType === "touch"; }}
